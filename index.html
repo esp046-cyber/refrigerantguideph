@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gabay sa Refrigerant Repair</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            overflow-x: hidden;
+            margin: 1%;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 10px;
+            color: #e0e0e0;
+            margin-top: 3px;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .tab-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 70px;
+            padding: 8px 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #1e3c72;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            padding: 1%;
+            color: #333;
+            max-height: calc(100vh - 150px);
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 8px;
+            border-left: 4px solid #2a5298;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            font-size: 13px;
+            color: #1e3c72;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card h4 {
+            font-size: 11px;
+            color: #2a5298;
+            margin: 6px 0 4px 0;
+        }
+
+        .card p, .card li {
+            font-size: 11px;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        .card ul {
+            margin-left: 15px;
+            margin-top: 5px;
+        }
+
+        .card li {
+            margin-bottom: 3px;
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+            background: #ffd700;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+
+        .alert {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(255,0,0,0.2);
+        }
+
+        .success {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .info {
+            background: linear-gradient(135deg, #4dabf7 0%, #339af0 100%);
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 10px;
+        }
+
+        .table th {
+            background: #2a5298;
+            color: white;
+            padding: 6px 4px;
+            text-align: left;
+            font-size: 10px;
+        }
+
+        .table td {
+            padding: 6px 4px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        .step {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: #2a5298;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .quick-ref {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .quick-ref h4 {
+            font-size: 12px;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+
+        .quick-ref p {
+            font-size: 10px;
+            color: #333;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .mini-card {
+            background: white;
+            padding: 6px;
+            border-radius: 6px;
+            border-left: 3px solid #2a5298;
+        }
+
+        .mini-card strong {
+            display: block;
+            color: #1e3c72;
+            font-size: 10px;
+            margin-bottom: 3px;
+        }
+
+        .mini-card span {
+            font-size: 9px;
+            color: #666;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 8px;
+            font-size: 9px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 8px;
+        }
+
+        .price-tag {
+            background: #ff6b6b;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        .badge {
+            background: #4dabf7;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔧 Gabay sa Refrigerant Repair</h1>
+        <p>Kumpleto at Madaling Gabay para sa mga Technician</p>
+    </div>
+
+    <div class="tab-container">
+        <button class="tab active" onclick="showSection('basics')">Basics</button>
+        <button class="tab" onclick="showSection('types')">Uri ng Ref</button>
+        <button class="tab" onclick="showSection('diagnosis')">Diagnosis</button>
+        <button class="tab" onclick="showSection('repair')">Repair</button>
+        <button class="tab" onclick="showSection('charging')">Charging</button>
+        <button class="tab" onclick="showSection('troubleshoot')">Problems</button>
+        <button class="tab" onclick="showSection('compressor')">Compressor</button>
+        <button class="tab" onclick="showSection('electrical')">Electrical</button>
+        <button class="tab" onclick="showSection('maintenance')">Maintain</button>
+        <button class="tab" onclick="showSection('safety')">Safety</button>
+        <button class="tab" onclick="showSection('tools')">Tools</button>
+        <button class="tab" onclick="showSection('costing')">Presyo</button>
+    </div>
+
+    <div class="content">
+        <!-- BASICS SECTION -->
+        <div id="basics" class="section active">
+            <div class="alert">
+                ⚠️ Laging gumamit ng PPE at sundin ang safety protocols!
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">ℹ</span> Ano ang Refrigerant?</h3>
+                <p>Ang refrigerant ay chemical compound na ginagamit sa air conditioning at refrigeration systems para mag-absorb ng init at magpalamig ng hangin.</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔄</span> Refrigeration Cycle</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content"><strong>Compression:</strong> Compressor ay nag-compress ng refrigerant gas, tumaas ang pressure at temperature</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content"><strong>Condensation:</strong> Hot gas ay dumadaan sa condenser coil, nagiging liquid</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content"><strong>Expansion:</strong> Liquid refrigerant ay dumadaan sa expansion valve, bumababa ang pressure</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content"><strong>Evaporation:</strong> Low-pressure liquid ay nag-evaporate sa evaporator, nag-absorb ng init</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">📚</span> Basic Terminologies</h3>
+                <p><strong>PSI (Pounds per Square Inch):</strong> Unit ng pressure measurement</p>
+                <p><strong>Superheat:</strong> Temperatura ng gas na lampas sa boiling point</p>
+                <p><strong>Subcooling:</strong> Temperatura ng liquid na mas mababa sa condensing temp</p>
+                <p><strong>TXV:</strong> Thermostatic Expansion Valve - automatic regulator ng refrigerant flow</p>
+                <p><strong>Micron:</strong> Unit para sa vacuum measurement (500 microns = good vacuum)</p>
+                <p><strong>CFM:</strong> Cubic Feet per Minute - airflow measurement</p>
+            </div>
+
+            <div class="quick-ref">
+                <h4>📌 Tandaan:</h4>
+                <p>• Laging check ang pressure bago mag-repair<br>
+                • Huwag mag-mix ng iba't ibang refrigerant types<br>
+                • Proper evacuation ay importante bago mag-charge<br>
+                • Always recover refrigerant, never vent sa atmosphere</p>
+            </div>
+        </div>
+
+        <!-- TYPES SECTION -->
+        <div id="types" class="section">
+            <div class="card">
+                <h3><span class="icon">R</span> R-22 (Freon)</h3>
+                <p><strong>Common sa:</strong> Mga lumang aircon units (before 2010)</p>
+                <p><strong>Pressure @ 27°C:</strong> Low: 68-70 PSI | High: 250-280 PSI</p>
+                <p><strong>Status:</strong> Phase-out na, limited supply<span class="price-tag">₱180-250/lb</span></p>
+                <p><strong>Boiling Point:</strong> -40.8°C</p>
+                <p><strong>Note:</strong> HCFC, ozone depleting, being replaced worldwide</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">R</span> R-410A (Puron)</h3>
+                <p><strong>Common sa:</strong> Modernong residential AC units</p>
+                <p><strong>Pressure @ 27°C:</strong> Low: 115-125 PSI | High: 400-450 PSI</p>
+                <p><strong>Presyo:</strong><span class="price-tag">₱120-180/lb</span></p>
+                <p><strong>Boiling Point:</strong> -51.6°C</p>
+                <p><strong>Note:</strong> Mas mataas ang pressure vs R-22, need ng special equipment, HFC blend (R-32 + R-125)</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">R</span> R-134a</h3>
+                <p><strong>Common sa:</strong> Car AC, refrigerator, freezer</p>
+                <p><strong>Pressure @ 27°C:</strong> Low: 25-35 PSI | High: 150-200 PSI</p>
+                <p><strong>Presyo:</strong><span class="price-tag">₱80-120/lb</span></p>
+                <p><strong>Boiling Point:</strong> -26.3°C</p>
+                <p><strong>Note:</strong> Environment-friendly, non-flammable, widely available</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">R</span> R-32</h3>
+                <p><strong>Common sa:</strong> Bagong inverter AC units</p>
+                <p><strong>Pressure @ 27°C:</strong> Low: 110-120 PSI | High: 380-420 PSI</p>
+                <p><strong>Presyo:</strong><span class="price-tag">₱150-200/lb</span></p>
+                <p><strong>Boiling Point:</strong> -51.7°C</p>
+                <p><strong>Note:</strong> Mas efficient, lower GWP, mildly flammable (A2L)</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">R</span> R-290 (Propane)</h3>
+                <p><strong>Common sa:</strong> Small refrigerators, eco-friendly systems</p>
+                <p><strong>Pressure @ 27°C:</strong> Low: 50-60 PSI | High: 180-220 PSI</p>
+                <p><strong>Presyo:</strong><span class="price-tag">₱60-100/lb</span></p>
+                <p><strong>Note:</strong> Natural refrigerant, HIGHLY FLAMMABLE, excellent efficiency</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">R</span> R-600a (Isobutane)</h3>
+                <p><strong>Common sa:</strong> Domestic refrigerators</p>
+                <p><strong>Charge Amount:</strong> 40-80 grams lang (very small)</p>
+                <p><strong>Note:</strong> Flammable, pero safe sa small amounts, energy efficient</p>
+            </div>
+
+            <table class="table">
+                <tr>
+                    <th>Type</th>
+                    <th>Color</th>
+                    <th>GWP</th>
+                    <th>Application</th>
+                </tr>
+                <tr>
+                    <td>R-22</td>
+                    <td>Green</td>
+                    <td>1810</td>
+                    <td>Old AC</td>
+                </tr>
+                <tr>
+                    <td>R-410A</td>
+                    <td>Pink</td>
+                    <td>2088</td>
+                    <td>New AC</td>
+                </tr>
+                <tr>
+                    <td>R-134a</td>
+                    <td>Blue</td>
+                    <td>1430</td>
+                    <td>Car AC</td>
+                </tr>
+                <tr>
+                    <td>R-32</td>
+                    <td>Lt Blue</td>
+                    <td>675</td>
+                    <td>Inverter</td>
+                </tr>
+                <tr>
+                    <td>R-290</td>
+                    <td>Yellow</td>
+                    <td>3</td>
+                    <td>Eco Units</td>
+                </tr>
+            </table>
+
+            <div class="alert">
+                ⚠️ Never mix different refrigerant types! Always use exact replacement!
+            </div>
+        </div>
+
+        <!-- DIAGNOSIS SECTION -->
+        <div id="diagnosis" class="section">
+            <div class="alert">
+                🔍 Proper diagnosis ay makakatipid ng oras at pera!
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">❄</span> Low Refrigerant Signs</h3>
+                <ul>
+                    <li>Hindi malamig ang aircon kahit full blast</li>
+                    <li>Ice formation sa evaporator coil</li>
+                    <li>Compressor nag-short cycle (on-off-on-off)</li>
+                    <li>High electric bill</li>
+                    <li>Hissing sound (may leak)</li>
+                    <li>Bubbles sa sight glass (kung meron)</li>
+                    <li>Low suction pressure (below normal)</li>
+                    <li>High superheat reading</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🌡</span> Overcharged Symptoms</h3>
+                <ul>
+                    <li>Very high head pressure (400+ PSI sa R-22)</li>
+                    <li>Compressor sobrang init</li>
+                    <li>Poor cooling kahit full charge</li>
+                    <li>Frosting sa liquid line</li>
+                    <li>High amp draw ng compressor</li>
+                    <li>Low superheat or liquid returning to compressor</li>
+                    <li>Noisy operation</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔧</span> Leak Detection Methods</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content"><strong>Soap Bubble Test:</strong> Lagyan ng soap solution ang suspected leak area, may bubbles = may leak. Cheapest method.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content"><strong>Electronic Leak Detector:</strong> Gamit ang specialized tool na nag-detect ng refrigerant gas. Accurate pero medyo mahal (₱3,000-15,000)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content"><strong>UV Dye Method:</strong> Add UV dye sa system, use UV light para makita ang leak. Best for pinpointing exact location</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content"><strong>Pressure Test:</strong> Pressurize using nitrogen (150-250 PSI), monitor kung bumababa ang pressure over 24 hours</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content"><strong>Ultrasonic Detector:</strong> Detects sound ng leaking gas. Pwede kahit wala pang refrigerant sa system</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🎯</span> Pressure Diagnosis Guide</h3>
+                <h4>R-22 @ 27°C Outdoor:</h4>
+                <p><strong>Normal:</strong> Low 68-72 PSI, High 250-280 PSI</p>
+                <p><strong>Low Charge:</strong> Low 40-50 PSI, High 180-220 PSI</p>
+                <p><strong>Overcharge:</strong> Low 75-85 PSI, High 350-400 PSI</p>
+                <p><strong>Blocked TXV:</strong> Low 10-30 PSI, High 200-250 PSI</p>
+                <p><strong>Bad Compressor:</strong> Both pressures equalize when off</p>
+            </div>
+
+            <div class="quick-ref">
+                <h4>⚡ Common Leak Points:</h4>
+                <p>• Valve cores at service ports (30%)<br>
+                • Brazed joints at connections (25%)<br>
+                • Condenser coils - corrosion (20%)<br>
+                • Evaporator coils - vibration (15%)<br>
+                • Schrader valves (10%)<br>
+                • Flare fittings - improper installation</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🧪</span> Air in System Symptoms</h3>
+                <ul>
+                    <li>Abnormally high head pressure</li>
+                    <li>Pressure not dropping when system is off</li>
+                    <li>Poor cooling performance</li>
+                    <li>Compressor running hot</li>
+                    <li>Need proper evacuation to remove</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- REPAIR SECTION -->
+        <div id="repair" class="section">
+            <div class="card">
+                <h3><span class="icon">🛠</span> Step-by-Step Leak Repair</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content"><strong>Recover Refrigerant:</strong> Gumamit ng recovery machine para i-collect ang remaining refrigerant. NEVER vent!</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content"><strong>Locate Leak:</strong> Gamitin ang leak detection methods. Mark ang exact location</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content"><strong>Prepare Area:</strong> Clean ang area, remove paint/dirt, prepare for brazing</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content"><strong>Repair/Replace:</strong> Braze ang leak o replace ang damaged component. Use nitrogen purge!</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content"><strong>Pressure Test:</strong> Pressurize gamit nitrogen (150-250 PSI), monitor for 24 hours. Check with soap solution</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content"><strong>Evacuate:</strong> Deep vacuum (500 microns or less) using vacuum pump for at least 30 minutes</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content"><strong>Vacuum Hold Test:</strong> Close valves, wait 30 mins. Micron gauge should not rise</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">8</div>
+                    <div class="step-content"><strong>Recharge:</strong> Add refrigerant according to specifications using proper method</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">9</div>
+                    <div class="step-content"><strong>Test:</strong> Run system, check pressures, superheat, subcooling at cooling performance</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔥</span> Brazing Best Practices</h3>
+                <ul>
+                    <li><strong>Nitrogen Purge:</strong> 5 PSI flow habang nag-braze (prevents oxidation)</li>
+                    <li><strong>Proper Flame:</strong> Use neutral flame, not oxidizing</li>
+                    <li><strong>Heat Distribution:</strong> Heat both pipes evenly</li>
+                    <li><strong>Filler Rod:</strong> 15% silver minimum for copper-to-copper</li>
+                    <li><strong>Cleanliness:</strong> Clean with emery cloth, apply flux if needed</li>
+                    <li><strong>Cooling:</strong> Let cool naturally, NO water cooling!</li>
+                    <li><strong>Safety:</strong> Fire extinguisher ready, proper ventilation</li>
+                    <li><strong>Distance:</strong> Keep flame away from service valves (12 inches min)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">⚙</span> Evacuation Procedure</h3>
+                <p><strong>Why Evacuate?</strong> Remove air, moisture, and contaminants</p>
+                <h4>Step by Step:</h4>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">Connect vacuum pump sa service port (yellow hose)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">Open both service valves (high and low side)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">Turn on vacuum pump, target 500 microns or below</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">Run for minimum 30-45 minutes (longer for larger systems)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">Close valves, turn off pump, monitor vacuum hold</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">If vacuum holds (no rise in 30 mins), ready to charge</div>
+                </div>
+                <p style="margin-top: 8px;"><strong>Triple Evacuation Method:</strong> Para sa wet systems - evacuate, break vacuum with nitrogen, repeat 3x</p>
+            </div>
+
+            <div class="alert">
+                ⚠️ Never braze a pressurized line! Always recover refrigerant first!
+            </div>
+
+            <div class="info">
+                💡 Tip: Use wet rag around nearby components to protect from heat damage during brazing
+            </div>
+        </div>
+
+        <!-- CHARGING SECTION -->
+        <div id="charging" class="section">
+            <div class="card">
+                <h3><span class="icon">⚡</span> Proper Charging Procedure</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content"><strong>Check Nameplate:</strong> Alamin ang correct refrigerant type at amount (in oz or lbs)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content"><strong>Setup Equipment:</strong> Blue hose sa low side, Red hose sa high side, Yellow hose sa refrigerant</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content"><strong>Purge Hoses:</strong> I-crack ang valves para ma-remove ang air sa hoses (2-3 seconds)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content"><strong>Initial Charge:</strong> Add small amount (50% ng total) in liquid form with system OFF</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content"><strong>Start System:</strong> Turn on AC, continue charging using vapor method sa low side</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content"><strong>Monitor:</strong> Check pressures, subcooling, at superheat values continuously</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content"><strong>Final Adjustment:</strong> Fine-tune until pressures and temps are within spec</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">8</div>
+                    <div class="step-content"><strong>Verify:</strong> Check cooling performance, amp draw, no frost, proper temps</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">📊</span> Charging Methods Explained</h3>
+                <h4>1. Weighing Method (Most Accurate)</h4>
+                <p>• Use refrigerant scale</p>
+                <p>• Charge exact amount from nameplate</p>
+                <p>• Best for new installations</p>
+                <p>• Required for critical charge systems (R-600a)</p>
+
+                <h4>2. Subcooling Method (for TXV Systems)</h4>
+                <p>• Measure liquid line temperature</p>
+                <p>• Compare to saturation temp at discharge pressure</p>
+                <p>• Target: 10-15°F subcooling</p>
+                <p>• Formula: Sat Temp - Liquid Line Temp = Subcooling</p>
+
+                <h4>3. Superheat Method (for Fixed Orifice)</h4>
+                <p>• Measure suction line temperature</p>
+                <p>• Compare to saturation temp at suction pressure</p>
+                <p>• Target: 8-12°F superheat</p>
+                <p>• Formula: Suction Line Temp - Sat Temp = Superheat</p>
+
+                <h4>4. Sight Glass Method (if equipped)</h4>
+                <p>• Add refrigerant until bubbles disappear</p>
+                <p>• Continue until slight subcooling is achieved</p>
+                <p>• Not very accurate, use as supplement only</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🌡</span> Temperature/Pressure Relationships</h3>
+                <p>Use PT chart to find saturation temperatures:</p>
+                
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <strong>R-22 Examples</strong>
+                        <span>70 PSI = 41°F<br>80 PSI = 48°F<br>260 PSI = 120°F</span>
+                    </div>
+                    <div class="mini-card">
+                        <strong>R-410A Examples</strong>
+                        <span>120 PSI = 45°F<br>140 PSI = 55°F<br>440 PSI = 125°F</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">📐</span> Superheat Calculation Example</h3>
+                <p><strong>Given:</strong></p>
+                <p>• Suction pressure: 70 PSI (R-22)</p>
+                <p>• Suction line temp: 50°F</p>
+                <p><strong>Solution:</strong></p>
+                <p>• From PT chart: 70 PSI = 41°F saturation</p>
+                <p>• Superheat = 50°F - 41°F = 9°F ✓ (within 8-12°F)</p>
+            </div>
+
+            <div class="success">
+                ✅ Perfect Charge Indicators: Correct pressures, 10-15°F subcooling, 8-12°F superheat, cold air output
+            </div>
+
+            <div class="alert">
+                ⚠️ Always charge liquid form sa high side with system OFF, or vapor sa low side with system ON
+            </div>
+        </div>
+
+        <!-- TROUBLESHOOTING SECTION -->
+        <div id="troubleshoot" class="section">
+            <div class="card">
+                <h3><span class="icon">🔍</span> Unit Not Cooling - Diagnosis Tree</h3>
+                
+                <h4>✓ Compressor Not Running?</h4>
+                <ul>
+                    <li>Check power supply - may kuryente ba?</li>
+                    <li>Check thermostat setting</li>
+                    <li>Test capacitor - may swollen ba?</li>
+                    <li>Check contactor/relay</li>
+                    <li>Test compressor windings (ohms test)</li>
+                    <li>Check overload protector</li>
+                </ul>
+
+                <h4>✓ Compressor Running pero Hindi Malamig?</h4>
+                <ul>
+                    <li>Check refrigerant charge</li>
+                    <li>Inspect for leaks</li>
+                    <li>Check TXV operation</li>
+                    <li>Test compressor pumping capacity</li>
+                    <li>Check for restrictions</li>
+                </ul>
+
+                <h4>✓ Fan Not Running?</h4>
+                <ul>
+                    <li>Check fan motor - test continuity</li>
+                    <li>Test capacitor voltage</li>
+                    <li>Check for bearing seizure</li>
+                    <li>Inspect wiring connections</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">❄</span> Icing Problems</h3>
+                
+                <h4>Evaporator Coil Freezing:</h4>
+                <p><strong>Causes:</strong></p>
+                <ul>
+                    <li>Low refrigerant charge</li>
+                    <li>Restricted airflow (dirty filter)</li>
+                    <li>Malfunctioning blower</li>
+                    <li>Low ambient temperature</li>
+                    <li>Faulty TXV (stuck closed)</li>
+                </ul>
+                <p><strong>Fix:</strong> Thaw coil, clean filter, check charge, test blower</p>
+
+                <h4>Liquid Line Freezing:</h4>
+                <p><strong>Cause:</strong> Overcharged system o bad TXV</p>
+                <p><strong>Fix:</strong> Recover excess refrigerant, replace TXV if needed</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">⚡</span> Electrical Issues</h3>
+                
+                <h4>Compressor Tripping Breaker:</h4>
+                <ul>
+                    <li>Shorted windings - replace compressor</li>
+                    <li>Locked rotor - mechanical failure</li>
+                    <li>Low voltage - check power supply</li>
+                    <li>Bad capacitor - test and replace</li>
+                    <li>Overcharge - check pressures</li>
+                </ul>
+
+                <h4>Compressor Humming but Not Starting:</h4>
+                <ul>
+                    <li>Bad start capacitor (most common)</li>
+                    <li>Bad start relay</li>
+                    <li>Seized compressor bearings</li>
+                    <li>Low voltage</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔊</span> Noise Troubleshooting</h3>
+                <table class="table">
+                    <tr>
+                        <th>Sound</th>
+                        <th>Possible Cause</th>
+                        <th>Solution</th>
+                    </tr>
+                    <tr>
+                        <td>Rattling</td>
+                        <td>Loose parts</td>
+                        <td>Tighten screws</td>
+                    </tr>
+                    <tr>
+                        <td>Squealing</td>
+                        <td>Bad belt/bearing</td>
+                        <td>Replace part</td>
+                    </tr>
+                    <tr>
+                        <td>Clicking</td>
+                        <td>Relay/contactor</td>
+                        <td>Check contacts</td>
+                    </tr>
+                    <tr>
+                        <td>Hissing</td>
+                        <td>Refrigerant leak</td>
+                        <td>Find & repair</td>
+                    </tr>
+                    <tr>
+                        <td>Grinding</td>
+                        <td>Compressor failure</td>
+                        <td>Replace unit</td>
+                    </tr>
+                    <tr>
+                        <td>Bubbling</td>
+                        <td>Normal (ref flow)</td>
+                        <td>No action</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="quick-ref">
+                <h4>⏱️ Quick Diagnostic Times:</h4>
+                <p>• Visual inspection: 5-10 mins<br>
+                • Pressure test: 15-20 mins<br>
+                • Electrical test: 10-15 mins<br>
+                • Leak detection: 20-30 mins<br>
+                • Full diagnosis: 45-60 mins</p>
+            </div>
+        </div>
+
+        <!-- COMPRESSOR SECTION -->
+        <div id="compressor" class="section">
+            <div class="card">
+                <h3><span class="icon">⚙</span> Compressor Types</h3>
+                
+                <h4>1. Reciprocating Compressor</h4>
+                <p>• Most common sa residential AC</p>
+                <p>• Uses pistons like car engine</p>
+                <p>• Good efficiency, moderate noise</p>
+                <p>• Easy to service</p>
+
+                <h4>2. Rotary Compressor</h4>
+                <p>• Common sa window-type AC</p>
+                <p>• Quieter operation</p>
+                <p>• Compact design</p>
+                <p>• Good for small to medium capacity</p>
+
+                <h4>3. Scroll Compressor</h4>
+                <p>• Premium residential units</p>
+                <p>• Very quiet and efficient</p>
+                <p>• Fewer moving parts</p>
+                <p>• More expensive</p>
+
+                <h4>4. Inverter Compressor</h4>
+                <p>• Variable speed control</p>
+                <p>• Most energy efficient</p>
+                <p>• Consistent temperature</p>
+                <p>• Higher initial cost</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔧</span> Compressor Testing</h3>
+                
+                <h4>Ohms Test (Resistance Test):</h4>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">Disconnect power, discharge capacitor</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">Set multimeter to ohms (Ω)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">Test terminals: Common-Run, Common-Start, Run-Start</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">Formula: C-R + C-S should equal R-S</div>
+                </div>
+                <p style="margin-top: 8px;"><strong>Example:</strong> C-R=4Ω, C-S=8Ω, R-S should be 12Ω</p>
+                <p><strong>If infinity (∞):</strong> Open winding - compressor bad</p>
+                <p><strong>If 0 or very low:</strong> Shorted - compressor bad</p>
+
+                <h4>Amp Draw Test:</h4>
+                <p>• Use clamp meter sa common wire</p>
+                <p>• Compare to nameplate rating</p>
+                <p>• 10-20% over = problem</p>
+                <p>• High amps = overcharge or mechanical issue</p>
+                <p>• Low amps = undercharge or weak compressor</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">⚠</span> Compressor Failure Causes</h3>
+                <ul>
+                    <li><strong>Liquid Slugging:</strong> Liquid refrigerant sa suction - damage pistons</li>
+                    <li><strong>Lack of Oil:</strong> Poor lubrication - bearing wear</li>
+                    <li><strong>Overheating:</strong> Low charge, high ambient, poor ventilation</li>
+                    <li><strong>Contamination:</strong> Moisture, acid, dirt sa system</li>
+                    <li><strong>Electrical:</strong> Voltage spike, phase loss, bad capacitor</li>
+                    <li><strong>Floodback:</strong> Wrong TXV setting, overcharge</li>
+                    <li><strong>High Pressure:</strong> Dirty condenser, overcharge, bad fan</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔄</span> Compressor Replacement Steps</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content"><strong>Recover Refrigerant:</strong> Complete recovery ng ref</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content"><strong>Remove Old:</strong> Cut/unbraze connections, save oil for analysis</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content"><strong>Install Cleanup:</strong> Add filter drier, flush lineset if contaminated</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content"><strong>Mount New:</strong> Check oil level, secure mounting, use vibration pads</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content"><strong>Braze Lines:</strong> With nitrogen purge, proper brazing technique</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content"><strong>Pressure Test:</strong> 24-hour nitrogen test</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content"><strong>Evacuate:</strong> Deep vacuum, 500 microns minimum</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">8</div>
+                    <div class="step-content"><strong>Charge:</strong> Proper refrigerant amount, monitor pressures</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">9</div>
+                    <div class="step-content"><strong>Test Run:</strong> Check amps, pressures, cooling for 30+ minutes</div>
+                </div>
+            </div>
+
+            <div class="alert">
+                ⚠️ Always add filter drier when replacing compressor! Prevents contamination sa new unit
+            </div>
+        </div>
+
+        <!-- ELECTRICAL SECTION -->
+        <div id="electrical" class="section">
+            <div class="card">
+                <h3><span class="icon">⚡</span> Capacitor Testing & Replacement</h3>
+                
+                <h4>Types ng Capacitors:</h4>
+                <p><strong>Start Capacitor:</strong> Short-term boost for compressor startup (100-300 MFD)</p>
+                <p><strong>Run Capacitor:</strong> Continuous support during operation (5-80 MFD)</p>
+                <p><strong>Dual Capacitor:</strong> Combined para sa compressor at fan</p>
+
+                <h4>Testing Capacitor:</h4>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content"><strong>Safety:</strong> Turn off power, discharge capacitor using screwdriver (short terminals)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content"><strong>Visual:</strong> Check for bulging, leaking, burn marks</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content"><strong>Multimeter Test:</strong> Set to capacitance mode, test between terminals</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content"><strong>Compare:</strong> Reading should be within ±6% ng nameplate rating</div>
+                </div>
+                <p style="margin-top: 8px;"><strong>Example:</strong> 35 MFD capacitor - acceptable range: 33-37 MFD</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔌</span> Contactor/Relay Testing</h3>
+                
+                <h4>Contactor (Outdoor Unit):</h4>
+                <p>• Controls compressor at fan motor</p>
+                <p>• 24V coil, 240V contacts (typically)</p>
+                <p>• Test coil resistance: 20-100 ohms normal</p>
+                <p>• Check contacts for pitting/burning</p>
+                <p>• Listen for click when energized</p>
+
+                <h4>Common Relay Problems:</h4>
+                <ul>
+                    <li>Welded contacts - won't open</li>
+                    <li>Pitted contacts - poor connection</li>
+                    <li>Bad coil - won't energize</li>
+                    <li>Loose connections - intermittent</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🌡</span> Thermostat Troubleshooting</h3>
+                
+                <h4>Basic Thermostat Testing:</h4>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">Set to coolest setting, lowest temp</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">Check if AC turns on</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">If not, jumper R to Y terminals (compressor) and R to G (fan)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">If AC runs, thermostat is bad</div>
+                </div>
+
+                <h4>Common Terminal Wire Colors:</h4>
+                <table class="table">
+                    <tr>
+                        <th>Terminal</th>
+                        <th>Color</th>
+                        <th>Function</th>
+                    </tr>
+                    <tr>
+                        <td>R</td>
+                        <td>Red</td>
+                        <td>24V Power</td>
+                    </tr>
+                    <tr>
+                        <td>Y</td>
+                        <td>Yellow</td>
+                        <td>Compressor</td>
+                    </tr>
+                    <tr>
+                        <td>G</td>
+                        <td>Green</td>
+                        <td>Fan</td>
+                    </tr>
+                    <tr>
+                        <td>W</td>
+                        <td>White</td>
+                        <td>Heat</td>
+                    </tr>
+                    <tr>
+                        <td>C</td>
+                        <td>Blue</td>
+                        <td>Common</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔧</span> Motor Testing</h3>
+                
+                <h4>Blower/Fan Motor Tests:</h4>
+                <p><strong>Continuity Test:</strong></p>
+                <ul>
+                    <li>Disconnect wires from motor</li>
+                    <li>Test resistance between wire terminals</li>
+                    <li>Should read 3-30 ohms (varies by size)</li>
+                    <li>If ∞ (infinite) = open winding, motor bad</li>
+                </ul>
+
+                <p><strong>Ground Test:</strong></p>
+                <ul>
+                    <li>Test from wire terminal to motor casing</li>
+                    <li>Should read ∞ (infinite resistance)</li>
+                    <li>If low reading = grounded, motor bad</li>
+                </ul>
+
+                <p><strong>Amp Draw Test:</strong></p>
+                <ul>
+                    <li>Use clamp meter while motor running</li>
+                    <li>Compare to nameplate FLA (Full Load Amps)</li>
+                    <li>Should be within 10% of rating</li>
+                </ul>
+            </div>
+
+            <div class="quick-ref">
+                <h4>⚡ Voltage Guidelines:</h4>
+                <p>• Single Phase: 220-240V (PH residential)<br>
+                • Control Voltage: 24V AC<br>
+                • Acceptable range: ±10% ng nominal<br>
+                • Low voltage causes motor damage<br>
+                • Use multimeter for accurate reading</p>
+            </div>
+
+            <div class="alert">
+                ⚠️ Always discharge capacitors before handling! Can store lethal charge even when power is off!
+            </div>
+        </div>
+
+        <!-- MAINTENANCE SECTION -->
+        <div id="maintenance" class="section">
+            <div class="card">
+                <h3><span class="icon">📅</span> Preventive Maintenance Schedule</h3>
+                
+                <h4>Monthly Tasks:</h4>
+                <ul>
+                    <li>Clean or replace air filter</li>
+                    <li>Check thermostat operation</li>
+                    <li>Inspect for unusual sounds/smells</li>
+                    <li>Clear debris around outdoor unit</li>
+                    <li>Check drain line - may block ba?</li>
+                </ul>
+
+                <h4>Quarterly (Every 3 Months):</h4>
+                <ul>
+                    <li>Clean evaporator coil</li>
+                    <li>Clean condenser coil</li>
+                    <li>Check refrigerant levels</li>
+                    <li>Inspect electrical connections</li>
+                    <li>Lubricate fan motors (if needed)</li>
+                    <li>Test capacitors</li>
+                </ul>
+
+                <h4>Semi-Annual (Every 6 Months):</h4>
+                <ul>
+                    <li>Deep clean coils (chemical wash)</li>
+                    <li>Check all electrical components</li>
+                    <li>Inspect ductwork for leaks</li>
+                    <li>Test safety controls</li>
+                    <li>Verify proper airflow (CFM)</li>
+                    <li>Check compressor operation</li>
+                </ul>
+
+                <h4>Annual Tasks:</h4>
+                <ul>
+                    <li>Complete system inspection</li>
+                    <li>Measure superheat/subcooling</li>
+                    <li>Test all safety switches</li>
+                    <li>Check belt tension (if applicable)</li>
+                    <li>Verify proper refrigerant charge</li>
+                    <li>Professional tune-up</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🧼</span> Coil Cleaning Procedures</h3>
+                
+                <h4>Evaporator Coil (Indoor):</h4>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">Turn off power completely</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">Remove access panel, filter</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">Spray coil cleaner (foaming type), wait 10-15 mins</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">Rinse gently with water (low pressure)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">Clean drain pan, flush drain line</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">Let dry, reassemble, test</div>
+                </div>
+
+                <h4>Condenser Coil (Outdoor):</h4>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">Turn off power at disconnect</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">Remove debris, leaves, grass</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">Straighten bent fins using fin comb</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">Spray coil cleaner from inside out</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">Rinse with garden hose (medium pressure)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">Check fan motor, clean blades</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">💧</span> Drain Line Maintenance</h3>
+                
+                <h4>Cleaning Condensate Drain:</h4>
+                <p>• Pour 1 cup vinegar sa drain line monthly</p>
+                <p>• Use wet/dry vac to clear clogs</p>
+                <p>• Install drain pan tablets (algaecide)</p>
+                <p>• Check for proper slope (1/4" per foot)</p>
+                <p>• Flush with water after chemical treatment</p>
+
+                <h4>Signs ng Clogged Drain:</h4>
+                <ul>
+                    <li>Water leaking indoors</li>
+                    <li>Musty smell</li>
+                    <li>High humidity indoors</li>
+                    <li>AC shutting off (float switch)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">⚡</span> Energy Saving Tips</h3>
+                <ul>
+                    <li><strong>Set Thermostat:</strong> 24-26°C optimal (hindi masyadong mababa)</li>
+                    <li><strong>Clean Filters:</strong> Monthly cleaning = 5-15% energy save</li>
+                    <li><strong>Seal Ducts:</strong> Check for air leaks, seal properly</li>
+                    <li><strong>Shade Outdoor Unit:</strong> But maintain airflow clearance</li>
+                    <li><strong>Use Ceiling Fans:</strong> Distribute cold air better</li>
+                    <li><strong>Close Doors/Windows:</strong> Prevent cool air loss</li>
+                    <li><strong>Regular Maintenance:</strong> Tuned system uses less power</li>
+                    <li><strong>Upgrade Old Units:</strong> Inverter AC = 30-50% savings</li>
+                </ul>
+            </div>
+
+            <div class="success">
+                ✅ Well-maintained AC lasts 15-20 years vs 8-10 years kung neglected
+            </div>
+
+            <div class="info">
+                💡 Dirty filter increases energy consumption by up to 15%!
+            </div>
+        </div>
+
+        <!-- SAFETY SECTION -->
+        <div id="safety" class="section">
+            <div class="alert">
+                🚨 Safety first! Refrigerant ay flammable at high pressure!
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🦺</span> Required PPE (Personal Protective Equipment)</h3>
+                <ul>
+                    <li><strong>Safety Glasses:</strong> Protect eyes from refrigerant splash at debris</li>
+                    <li><strong>Chemical-Resistant Gloves:</strong> Prevent frostbite at chemical burns</li>
+                    <li><strong>Long Sleeves:</strong> Cotton or flame-resistant material</li>
+                    <li><strong>Closed-toe Steel Toe Shoes:</strong> Protection from falling tools/parts</li>
+                    <li><strong>Respirator/Mask:</strong> Sa confined spaces, suspected leaks</li>
+                    <li><strong>Hard Hat:</strong> Kung may overhead work</li>
+                    <li><strong>Ear Protection:</strong> Para sa high-noise environments</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">⚠</span> Refrigerant Hazards</h3>
+                <ul>
+                    <li><strong>Frostbite:</strong> Liquid refrigerant ay very cold (-40°C to -50°C)</li>
+                    <li><strong>Asphyxiation:</strong> Displaces oxygen sa enclosed spaces</li>
+                    <li><strong>High Pressure:</strong> Can cause explosions kung mishandled</li>
+                    <li><strong>Toxic Fumes:</strong> Pag nag-decompose due to high heat (phosgene gas)</li>
+                    <li><strong>Flammability:</strong> R-32, R-290 ay flammable</li>
+                    <li><strong>Skin Burns:</strong> Chemical irritation sa prolonged contact</li>
+                    <li><strong>Eye Damage:</strong> Can cause permanent blindness</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🏥</span> First Aid Procedures</h3>
+                
+                <h4>Skin Contact/Frostbite:</h4>
+                <p>• Remove contaminated clothing immediately</p>
+                <p>• Flush with LUKEWARM water for 15 minutes (NOT hot!)</p>
+                <p>• DO NOT rub affected area</p>
+                <p>• Cover with sterile, dry dressing</p>
+                <p>• Seek medical attention agad</p>
+
+                <h4>Eye Contact:</h4>
+                <p>• Rinse immediately with water for 15 minutes</p>
+                <p>• Hold eyelids open while rinsing</p>
+                <p>• Remove contact lenses if any</p>
+                <p>• Get medical help immediately</p>
+
+                <h4>Inhalation:</h4>
+                <p>• Move victim to fresh air immediately</p>
+                <p>• Loosen tight clothing</p>
+                <p>• If not breathing, give CPR</p>
+                <p>• Call emergency services (911)</p>
+                <p>• Monitor until help arrives</p>
+
+                <h4>Emergency Numbers (Philippines):</h4>
+                <p>• Emergency Hotline: <strong>911</strong></p>
+                <p>• Red Cross: <strong>143</strong></p>
+                <p>• PNP: <strong>117</strong></p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔥</span> Fire Safety</h3>
+                <ul>
+                    <li>Keep ABC fire extinguisher within reach</li>
+                    <li>No smoking near refrigerant cylinders</li>
+                    <li>No open flames during leak testing</li>
+                    <li>Proper ventilation when brazing</li>
+                    <li>Store cylinders upright, secured</li>
+                    <li>Keep away from heat sources (40°C max)</li>
+                    <li>Never expose cylinders to flames</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">♻</span> Proper Refrigerant Disposal</h3>
+                <ul>
+                    <li><strong>ILLEGAL:</strong> Venting refrigerant sa atmosphere (RA 6969)</li>
+                    <li><strong>REQUIRED:</strong> Use EPA-certified recovery equipment</li>
+                    <li><strong>Storage:</strong> DOT-approved recovery cylinders only</li>
+                    <li><strong>Labeling:</strong> Mark refrigerant type, date, contamination</li>
+                    <li><strong>Disposal:</strong> Licensed recycling facility (contact DENR)</li>
+                    <li><strong>Record Keeping:</strong> Log all recovered amounts</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">⚡</span> Electrical Safety</h3>
+                <ul>
+                    <li>Always disconnect power before servicing</li>
+                    <li>Use lockout/tagout procedures</li>
+                    <li>Test wires with multimeter before touching</li>
+                    <li>Discharge capacitors properly</li>
+                    <li>Wear insulated gloves for electrical work</li>
+                    <li>Keep work area dry</li>
+                    <li>Use insulated tools</li>
+                    <li>Never work alone on high voltage</li>
+                </ul>
+            </div>
+
+            <div class="quick-ref">
+                <h4>📋 Pre-Work Safety Checklist:</h4>
+                <p>☑ PPE complete and worn properly<br>
+                ☑ Tools inspected and in good condition<br>
+                ☑ Work area well-ventilated<br>
+                ☑ Fire extinguisher accessible<br>
+                ☑ Recovery equipment ready<br>
+                ☑ Emergency numbers posted<br>
+                ☑ First aid kit available<br>
+                ☑ Power disconnected and locked out</p>
+            </div>
+
+            <div class="alert">
+                ⚠️ In confined spaces: Use gas detector, have spotter outside, wear respirator!
+            </div>
+        </div>
+
+        <!-- TOOLS SECTION -->
+        <div id="tools" class="section">
+            <div class="card">
+                <h3><span class="icon">🔧</span> Essential Hand Tools</h3>
+                
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <strong>Wrenches</strong>
+                        <span>Adjustable: 6", 10"<br>Open-end: 1/4" - 3/4"<br>Ratchet set<br>₱500-2,000</span>
+                    </div>
+                    <div class="mini-card">
+                        <strong>Screwdrivers</strong>
+                        <span>Flathead set<br>Phillips set<br>Precision set<br>₱300-800</span>
+                    </div>
+                    <div class="mini-card">
+                        <strong>Pliers</strong>
+                        <span>Needle-nose<br>Slip-joint<br>Wire cutter<br>₱400-1,000</span>
+                    </div>
+                    <div class="mini-card">
+                        <strong>Hex Keys</strong>
+                        <span>Metric set<br>SAE set<br>Ball-end type<br>₱200-600</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">⚙</span> Specialized Refrigeration Tools</h3>
+                
+                <p><strong>Manifold Gauge Set</strong><span class="price-tag">₱3,000-8,000</span></p>
+                <p>• R-22/R-410A compatible</p>
+                <p>• 60" color-coded hoses</p>
+                <p>• Low and high pressure gauges</p>
+
+                <p><strong>Vacuum Pump</strong><span class="price-tag">₱8,000-25,000</span></p>
+                <p>• Minimum 3 CFM capacity</p>
+                <p>• 1/4 HP or higher</p>
+                <p>• Can reach 50 microns</p>
+
+                <p><strong>Micron Gauge</strong><span class="price-tag">₱5,000-15,000</span></p>
+                <p>• Digital display</p>
+                <p>• 0-10,000 micron range</p>
+                <p>• Battery operated</p>
+
+                <p><strong>Refrigerant Scale</strong><span class="price-tag">₱2,500-8,000</span></p>
+                <p>• Digital, 0.1 lb accuracy</p>
+                <p>• 220 lb capacity minimum</p>
+                <p>• Platform for cylinder</p>
+
+                <p><strong>Leak Detector</strong><span class="price-tag">₱3,000-25,000</span></p>
+                <p>• Electronic heated diode type</p>
+                <p>• Detects all CFCs, HCFCs, HFCs</p>
+                <p>• Adjustable sensitivity</p>
+
+                <p><strong>Recovery Machine</strong><span class="price-tag">₱25,000-80,000</span></p>
+                <p>• EPA certified</p>
+                <p>• Single/dual refrigerant</p>
+                <p>• Oil-less design preferred</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔥</span> Brazing Equipment</h3>
+                
+                <p><strong>Torch Set</strong><span class="price-tag">₱3,000-10,000</span></p>
+                <p>• Oxy-acetylene or MAPP gas</p>
+                <p>• Regulators and hoses</p>
+                <p>• Multiple tip sizes</p>
+                <p>• Striker for ignition</p>
+
+                <p><strong>Brazing Rods</strong><span class="price-tag">₱150-400/pc</span></p>
+                <p>• 15% silver minimum</p>
+                <p>• 45% silver for higher strength</p>
+                <p>• Flux-coated or separate flux</p>
+
+                <p><strong>Nitrogen Regulator</strong><span class="price-tag">₱1,500-4,000</span></p>
+                <p>• 0-400 PSI range</p>
+                <p>• Flow meter gauge</p>
+                <p>• CGA-580 fitting</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">📏</span> Measuring/Testing Instruments</h3>
+                
+                <p><strong>Clamp Meter</strong><span class="price-tag">₱1,500-8,000</span></p>
+                <p>• AC/DC current measurement</p>
+                <p>• Voltage testing capability</p>
+                <p>• True RMS for accuracy</p>
+
+                <p><strong>Multimeter</strong><span class="price-tag">₱500-5,000</span></p>
+                <p>• Voltage, current, resistance</p>
+                <p>• Capacitance testing</p>
+                <p>• Continuity beeper</p>
+
+                <p><strong>Thermometer</strong><span class="price-tag">₱800-3,000</span></p>
+                <p>• Digital with dual probes</p>
+                <p>• -50°C to 300°C range</p>
+                <p>• Fast response time</p>
+
+                <p><strong>Anemometer</strong><span class="price-tag">₱2,000-8,000</span></p>
+                <p>• CFM measurement</p>
+                <p>• Wind speed display</p>
+                <p>• Temperature reading</p>
+
+                <p><strong>Psychrometer</strong><span class="price-tag">₱1,500-5,000</span></p>
+                <p>• Humidity measurement</p>
+                <p>• Wet/dry bulb temps</p>
+                <p>• Calculate temp split</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔨</span> Tube Working Tools</h3>
+                
+                <p><strong>Pipe Cutter</strong><span class="price-tag">₱800-2,500</span></p>
+                <p>• 1/4" to 7/8" capacity</p>
+                <p>• Replaceable cutting wheel</p>
+                <p>• Smooth, square cuts</p>
+
+                <p><strong>Tube Bender</strong><span class="price-tag">₱600-2,000</span></p>
+                <p>• Spring-type or lever-type</p>
+                <p>• Multiple size capacities</p>
+                <p>• Prevents kinking</p>
+
+                <p><strong>Flaring Tool</strong><span class="price-tag">₱1,200-4,000</span></p>
+                <p>• 45° flare for copper</p>
+                <p>• Multiple size adapters</p>
+                <p>• Ratchet or clutch type</p>
+
+                <p><strong>Reamer</strong><span class="price-tag">₱300-800</span></p>
+                <p>• Remove burrs after cutting</p>
+                <p>• Inside/outside edges</p>
+                <p>• Replaceable blade</p>
+
+                <p><strong>Swaging Tool</strong><span class="price-tag">₱1,000-3,500</span></p>
+                <p>• Expand tube end</p>
+                <p>• Multiple size punches</p>
+                <p>• For direct connections</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🧰</span> Tool Maintenance Tips</h3>
+                <ul>
+                    <li><strong>Manifold Gauges:</strong> Clean after each use, check for leaks monthly</li>
+                    <li><strong>Vacuum Pump:</strong> Change oil every 10-15 uses or when dirty</li>
+                    <li><strong>Leak Detector:</strong> Calibrate annually, replace sensor as needed</li>
+                    <li><strong>Hoses:</strong> Inspect for cracks, replace every 2-3 years</li>
+                    <li><strong>Hand Tools:</strong> Clean, oil moving parts, store in dry place</li>
+                    <li><strong>Recovery Machine:</strong> Filter maintenance, check seals</li>
+                    <li><strong>Meters:</strong> Battery check, calibration verification</li>
+                </ul>
+            </div>
+
+            <div class="success">
+                💡 Invest in quality tools - cheaper tools break faster and can damage systems!
+            </div>
+
+            <div class="quick-ref">
+                <h4>🎒 Basic Service Call Kit Checklist:</h4>
+                <p>☑ Manifold gauge set with hoses<br>
+                ☑ Multimeter and clamp meter<br>
+                ☑ Screwdrivers and wrenches<br>
+                ☑ Thermometer with probes<br>
+                ☑ Leak detector<br>
+                ☑ Capacitor tester<br>
+                ☑ Spare capacitors (common sizes)<br>
+                ☑ Contactors (common sizes)<br>
+                ☑ Wire connectors and tape<br>
+                ☑ Safety glasses and gloves</p>
+            </div>
+        </div>
+
+        <!-- COSTING SECTION -->
+        <div id="costing" class="section">
+            <div class="card">
+                <h3><span class="icon">💰</span> Refrigerant Prices (2024)</h3>
+                <table class="table">
+                    <tr>
+                        <th>Type</th>
+                        <th>Price/lb</th>
+                        <th>Per kg</th>
+                        <th>Availability</th>
+                    </tr>
+                    <tr>
+                        <td>R-22</td>
+                        <td>₱180-250</td>
+                        <td>₱400-550</td>
+                        <td>Limited</td>
+                    </tr>
+                    <tr>
+                        <td>R-410A</td>
+                        <td>₱120-180</td>
+                        <td>₱260-400</td>
+                        <td>Common</td>
+                    </tr>
+                    <tr>
+                        <td>R-134a</td>
+                        <td>₱80-120</td>
+                        <td>₱175-260</td>
+                        <td>Very Common</td>
+                    </tr>
+                    <tr>
+                        <td>R-32</td>
+                        <td>₱150-200</td>
+                        <td>₱330-440</td>
+                        <td>Growing</td>
+                    </tr>
+                    <tr>
+                        <td>R-290</td>
+                        <td>₱60-100</td>
+                        <td>₱130-220</td>
+                        <td>Limited</td>
+                    </tr>
+                    <tr>
+                        <td>R-600a</td>
+                        <td>₱150-200</td>
+                        <td>₱330-440</td>
+                        <td>Limited</td>
+                    </tr>
+                </table>
+                <p style="margin-top: 8px; font-size: 10px;"><em>Note: Prices vary by location and supplier. Bulk purchases may have discounts.</em></p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">🔧</span> Common Service Rates (Metro Manila)</h3>
+                
+                <h4>Diagnostic/Checkup:</h4>
+                <p>• Home visit: ₱300-500</p>
+                <p>• Diagnostic fee: ₱200-400</p>
+                <p>• Pressure check: ₱150-300</p>
+
+                <h4>Cleaning Services:</h4>
+                <p>• General cleaning: ₱400-800</p>
+                <p>• Chemical wash: ₱800-1,500</p>
+                <p>• Deep cleaning: ₱1,200-2,500</p>
+                <p>• Outdoor unit cleaning: ₱300-600</p>
+
+                <h4>Freon/Refrigerant Services:</h4>
+                <p>• Freon check: ₱200-400</p>
+                <p>• R-22 recharge (1 lb): ₱600-1,000</p>
+                <p>• R-410A recharge (1 lb): ₱500-900</p>
+                <p>• Leak detection: ₱500-1,500</p>
+                <p>• Leak repair (minor): ₱800-2,000</p>
+                <p>• Leak repair (major): ₱2,000-5,000</p>
+
+                <h4>Parts Replacement:</h4>
+                <p>• Capacitor: ₱300-800 + labor ₱300-500</p>
+                <p>• Contactor: ₱400-1,000 + labor ₱400-600</p>
+                <p>• Fan motor: ₱1,500-4,000 + labor ₱800-1,500</p>
+                <p>• Compressor (small): ₱8,000-15,000 + labor ₱2,000-4,000</p>
+                <p>• Compressor (large): ₱15,000-35,000 + labor ₱3,000-6,000</p>
+                <p>• PCB board: ₱3,000-8,000 + labor ₱800-1,500</p>
+                <p>• Thermostat: ₱800-2,500 + labor ₱400-800</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">📦</span> Installation Costs</h3>
+                
+                <h4>Window-Type AC:</h4>
+                <p>• Basic installation: ₱1,500-2,500</p>
+                <p>• With bracket: ₱2,000-3,500</p>
+                <p>• High-floor (3rd+): ₱3,000-5,000</p>
+
+                <h4>Split-Type AC:</h4>
+                <p>• Standard (up to 3m): ₱3,000-5,000</p>
+                <p>• Extended line (per meter): ₱200-400</p>
+                <p>• With wall drilling: ₱500-1,000 extra</p>
+                <p>• High-wall installation: ₱4,000-7,000</p>
+
+                <h4>Inverter AC:</h4>
+                <p>• Standard: ₱4,000-6,000</p>
+                <p>• With electrical upgrade: ₱6,000-10,000</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">⚙</span> Typical Service Package Rates</h3>
+                
+                <p><strong>Basic Package</strong><span class="badge">Window AC</span></p>
+                <p>₱600-1,000 includes:</p>
+                <ul>
+                    <li>Filter cleaning</li>
+                    <li>Basic coil cleaning</li>
+                    <li>Freon pressure check</li>
+                    <li>Electrical inspection</li>
+                </ul>
+
+                <p><strong>Premium Package</strong><span class="badge">Split AC</span></p>
+                <p>₱1,500-2,500 includes:</p>
+                <ul>
+                    <li>Chemical wash both units</li>
+                    <li>Drain cleaning</li>
+                    <li>Freon check & top-up (if needed)</li>
+                    <li>Component testing</li>
+                    <li>6-month warranty</li>
+                </ul>
+
+                <p><strong>Annual Maintenance</strong><span class="badge">All Types</span></p>
+                <p>₱3,000-5,000/year includes:</p>
+                <ul>
+                    <li>4 quarterly visits</li>
+                    <li>Cleaning each visit</li>
+                    <li>Priority service</li>
+                    <li>Parts discount (10-20%)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><span class="icon">💵</span> How to Price Your Services</h3>
+                
+                <h4>Consider These Factors:</h4>
+                <ul>
+                    <li><strong>Location:</strong> Metro Manila rates higher than provinces</li>
+                    <li><strong>Complexity:</strong> Inverter vs non-inverter</li>
+                    <li><strong>Urgency:</strong> Emergency calls = 50% surcharge</li>
+                    <li><strong>Time:</strong> After hours/weekend = extra charge</li>
+                    <li><strong>Distance:</strong> Travel time and gas</li>
+                </ul>
+
+                <h4>Pricing Formula Example:</h4>
+                <p>Base Rate + Parts Cost + Travel + Complexity Factor</p>
+                <p>₱500 + ₱800 capacitor + ₱200 gas + ₱300 difficulty = ₱1,800 total</p>
+            </div>
+
+            <div class="quick-ref">
+                <h4>💡 Pricing Tips for Technicians:</h4>
+                <p>• Always give estimate before starting<br>
+                • Offer package deals for repeat customers<br>
+                • Seasonal discounts during off-peak<br>
+                • Add warranty for customer confidence<br>
+                • Document all work for protection<br>
+                • Keep receipts for parts purchased</p>
+            </div>
+
+            <div class="info">
+                📊 Average markup on parts: 20-40% | Labor rate: ₱400-800/hour
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        📱 Filipino Refrigerant Repair Guide v2.0 - Complete Edition<br>
+        Para sa educational purposes only. Always follow manufacturer specifications.<br>
+        Stay safe. Work smart. Build your reputation.
+    </div>
+
+    <script>
+        // Tab switching functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+
+            // Scroll to top of content
+            document.querySelector('.content').scrollTop = 0;
+        }
+
+        // Prevent zoom on double tap (mobile)
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            setTimeout(function() {
+                window.scrollTo(0, 0);
+            }, 100);
+        });
+
+        // Smooth scroll for content area
+        document.querySelector('.content').style.scrollBehavior = 'smooth';
+
+        // Save scroll position for each section
+        const scrollPositions = {};
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const currentSection = document.querySelector('.section.active');
+                if (currentSection) {
+                    scrollPositions[currentSection.id] = document.querySelector('.content').scrollTop;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
